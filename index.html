@@ -1,0 +1,1272 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0e7c86">
+<meta name="description" content="瑞士自驾游玩攻略 2026.6.26-6.30 · 4 人 · 苏黎世 卢塞恩 布里恩茨 格林德瓦 温根 少女峰 · 离线可看">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>瑞士自驾攻略 · 2026.6.26-6.30</title>
+<style>
+/* =========================================================
+   设计令牌 (Design Tokens): 锁定 冰川青单一主题色 + 冷灰中性
+   ========================================================= */
+:root{
+  --bg:#f5f8f9;
+  --surface:#ffffff;
+  --surface-2:#fbfcfd;
+  --ink:#15212a;
+  --ink-2:#48585f;
+  --ink-3:#74838c;
+  --line:#e4eaed;
+  --line-2:#eef2f4;
+
+  --accent:#0e7c86;
+  --accent-ink:#0a5b63;
+  --accent-weak:#e6f3f4;
+  --accent-weak-2:#d4eaeb;
+
+  --warn-ink:#8a5410;
+  --warn-bg:#fcf4e4;
+  --warn-line:#f0debb;
+
+  --danger:#a8261d;
+  --danger-bg:#fbeae8;
+
+  --ok:#0e7c86;
+
+  --radius:15px;
+  --radius-sm:11px;
+  --radius-xs:8px;
+
+  --shadow:0 1px 2px rgba(16,32,42,.05), 0 14px 30px -16px rgba(16,32,42,.16);
+  --shadow-sm:0 1px 2px rgba(16,32,42,.05), 0 5px 14px -8px rgba(16,32,42,.14);
+
+  --maxw:800px;
+
+  --font:-apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui,
+         "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans SC", sans-serif;
+  --mono:"SF Mono", ui-monospace, "JetBrains Mono", "Roboto Mono", Menlo, Consolas, monospace;
+
+  --head-h:104px;
+}
+
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0d1316;
+    --surface:#151d22;
+    --surface-2:#19222800;
+    --ink:#e8eef0;
+    --ink-2:#aab9bf;
+    --ink-3:#7e8e95;
+    --line:#26333a;
+    --line-2:#20292f;
+
+    --accent:#2fb3c0;
+    --accent-ink:#7fd6df;
+    --accent-weak:#11343a;
+    --accent-weak-2:#0f2c31;
+
+    --warn-ink:#e3b873;
+    --warn-bg:#2c2415;
+    --warn-line:#4a3c1d;
+
+    --danger:#ef6f63;
+    --danger-bg:#34191680;
+
+    --shadow:0 1px 2px rgba(0,0,0,.3), 0 16px 34px -18px rgba(0,0,0,.6);
+    --shadow-sm:0 1px 2px rgba(0,0,0,.3), 0 6px 16px -10px rgba(0,0,0,.5);
+  }
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion: no-preference){ html{scroll-behavior:smooth} }
+
+body{
+  margin:0;
+  font-family:var(--font);
+  font-size:16px;
+  line-height:1.62;
+  color:var(--ink);
+  background:var(--bg);
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  padding-bottom:calc(40px + env(safe-area-inset-bottom));
+}
+
+a{color:var(--accent-ink); text-decoration:none}
+a:hover{text-decoration:underline}
+
+.ico{width:1em;height:1em;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.16em}
+.ico .fillc{fill:currentColor;stroke:none}
+
+.wrap{max-width:var(--maxw); margin:0 auto; padding:0 16px}
+
+/* =========================================================
+   顶部吸顶栏
+   ========================================================= */
+.topbar{
+  position:sticky; top:0; z-index:50;
+  background:color-mix(in srgb, var(--surface) 82%, transparent);
+  -webkit-backdrop-filter:saturate(160%) blur(14px);
+  backdrop-filter:saturate(160%) blur(14px);
+  border-bottom:1px solid var(--line);
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .topbar{background:var(--surface)}
+}
+.masthead{
+  display:flex; align-items:center; gap:11px;
+  max-width:var(--maxw); margin:0 auto;
+  padding:10px 16px calc(10px + env(safe-area-inset-top,0)) 16px;
+  padding-top:max(10px, env(safe-area-inset-top));
+}
+.mark{
+  width:34px; height:34px; flex:none; border-radius:10px;
+  background:linear-gradient(150deg, var(--accent), color-mix(in srgb, var(--accent) 62%, #1a4f73));
+  display:grid; place-items:center; color:#fff; box-shadow:var(--shadow-sm);
+}
+.mark .ico{width:21px;height:21px;stroke-width:1.7}
+.brand{display:flex; flex-direction:column; line-height:1.18; min-width:0}
+.brand b{font-size:1.02rem; font-weight:700; letter-spacing:.01em}
+.brand span{font-size:.74rem; color:var(--ink-3); font-variant-numeric:tabular-nums; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.today-flag{
+  margin-left:auto; flex:none;
+  display:none; align-items:center; gap:5px;
+  background:var(--accent); color:#fff;
+  font-size:.72rem; font-weight:700; letter-spacing:.02em;
+  padding:5px 10px; border-radius:999px; box-shadow:var(--shadow-sm);
+}
+.today-flag.on{display:inline-flex}
+.today-flag .dot{width:6px;height:6px;border-radius:50%;background:#fff;opacity:.95}
+
+/* 日历快导航 pills */
+.daynav{
+  display:flex; gap:7px; overflow-x:auto; scrollbar-width:none;
+  max-width:var(--maxw); margin:0 auto;
+  padding:0 16px 9px;
+  -webkit-overflow-scrolling:touch; scroll-snap-type:x proximity;
+}
+.daynav::-webkit-scrollbar{display:none}
+.pill{
+  scroll-snap-align:start; flex:none;
+  display:inline-flex; flex-direction:column; align-items:center; gap:1px;
+  min-width:58px; padding:6px 11px;
+  border:1px solid var(--line); border-radius:11px;
+  background:var(--surface); color:var(--ink-2);
+  font-size:.7rem; line-height:1.25; cursor:pointer; text-align:center;
+  transition:border-color .15s, background .15s, color .15s, transform .1s;
+}
+.pill b{font-size:.82rem; color:var(--ink); font-weight:700}
+.pill:hover{border-color:var(--accent-weak-2); text-decoration:none}
+.pill:active{transform:translateY(1px)}
+.pill.is-today{
+  background:var(--accent); border-color:var(--accent); color:#dff3f5;
+}
+.pill.is-today b{color:#fff}
+
+/* =========================================================
+   通用区块
+   ========================================================= */
+section{margin-top:26px}
+.sec-head{display:flex; align-items:baseline; gap:9px; margin:0 0 12px; padding:0 2px}
+.sec-head h2{font-size:1.18rem; font-weight:750; letter-spacing:.01em; margin:0}
+.sec-head .sub{font-size:.78rem; color:var(--ink-3)}
+
+.card{
+  background:var(--surface); border:1px solid var(--line);
+  border-radius:var(--radius); box-shadow:var(--shadow-sm);
+}
+
+/* 行程一句话 + 路线缎带 */
+.intro{margin-top:18px; padding:16px}
+.intro p{margin:0 0 13px; color:var(--ink-2); font-size:.92rem}
+.intro p b{color:var(--ink)}
+.route{display:flex; gap:6px; overflow-x:auto; scrollbar-width:none; padding-bottom:2px}
+.route::-webkit-scrollbar{display:none}
+.route .stop{
+  flex:none; display:inline-flex; align-items:center; gap:7px;
+  font-size:.8rem; color:var(--ink-2); white-space:nowrap;
+}
+.route .stop .ico{color:var(--accent); width:15px; height:15px}
+.route .arr{flex:none; color:var(--ink-3); align-self:center}
+.route .arr .ico{width:15px;height:15px;stroke-width:1.6}
+
+/* =========================================================
+   折叠通用 (details)
+   ========================================================= */
+details{ }
+summary{list-style:none; cursor:pointer; -webkit-tap-highlight-color:transparent}
+summary::-webkit-details-marker{display:none}
+.chev{transition:transform .22s ease; color:var(--ink-3)}
+details[open] > summary .chev{transform:rotate(180deg)}
+@media (prefers-reduced-motion: reduce){ .chev{transition:none} }
+
+/* 速查卡 */
+.quick > summary{
+  display:flex; align-items:center; gap:9px;
+  padding:14px 16px; font-weight:700; font-size:1.02rem;
+}
+.quick > summary .ico:first-child{color:var(--accent); width:19px; height:19px}
+.quick > summary .chev{margin-left:auto}
+.quick .qbody{padding:0 14px 6px}
+.qcard{padding:13px 4px; border-top:1px solid var(--line-2)}
+.qcard h3{
+  display:flex; align-items:center; gap:8px; margin:0 0 8px;
+  font-size:.86rem; font-weight:700; letter-spacing:.02em; color:var(--ink);
+}
+.qcard h3 .ico{color:var(--accent); width:17px; height:17px}
+.qcard h3 .tag{margin-left:auto; font-size:.68rem; font-weight:600; color:var(--ink-3)}
+.kv{font-size:.86rem; color:var(--ink-2); line-height:1.58}
+.kv .row{display:flex; gap:10px; padding:3px 0}
+.kv .row .k{flex:none; width:62px; color:var(--ink-3); font-size:.78rem; padding-top:1px}
+.kv .row .v{min-width:0}
+.kv b{color:var(--ink); font-weight:650}
+.en{color:var(--ink-3); font-weight:400}
+.stay{padding:9px 0; border-top:1px dashed var(--line); display:flex; gap:11px}
+.stay:first-child{border-top:0}
+.stay .when{flex:none; width:74px; font-size:.72rem; color:var(--accent-ink); font-weight:700; font-variant-numeric:tabular-nums; line-height:1.35}
+.stay .det{min-width:0; font-size:.84rem}
+.stay .det b{display:block; color:var(--ink); font-weight:650}
+.stay .det .meta{color:var(--ink-3); font-size:.76rem; margin-top:2px}
+
+/* =========================================================
+   每日 section (手风琴)
+   ========================================================= */
+.day{
+  scroll-margin-top:var(--head-h);
+  margin-top:13px;
+  background:var(--surface); border:1px solid var(--line);
+  border-radius:var(--radius); box-shadow:var(--shadow-sm);
+  overflow:hidden;
+}
+.day[open]{box-shadow:var(--shadow)}
+.day > summary{padding:15px 16px; display:flex; align-items:flex-start; gap:12px}
+.daynum{
+  flex:none; width:42px; height:42px; border-radius:12px;
+  background:var(--accent-weak); color:var(--accent-ink);
+  display:grid; place-items:center; line-height:1; text-align:center;
+}
+.daynum .n{font-size:1.16rem; font-weight:800}
+.daynum .l{font-size:.54rem; letter-spacing:.12em; font-weight:700; opacity:.8; margin-top:1px}
+.day[open] > summary .daynum{background:var(--accent); color:#fff}
+.dsum{min-width:0; flex:1}
+.dsum .dwhen{font-size:.73rem; color:var(--ink-3); font-variant-numeric:tabular-nums; font-weight:600}
+.dsum h2{margin:2px 0 0; font-size:1.04rem; font-weight:740; line-height:1.32}
+.dsum .modes{display:flex; gap:7px; margin-top:7px; color:var(--ink-3)}
+.dsum .modes .ico{width:17px; height:17px}
+.day > summary .chev{align-self:center; margin-left:4px}
+.is-today-day > summary{background:linear-gradient(0deg, transparent, var(--accent-weak) 240%)}
+.is-today-day{border-color:var(--accent-weak-2)}
+
+.dbody{padding:2px 16px 20px}
+
+/* 时间轴 */
+.tl{position:relative; margin:0; padding:6px 0 0 0}
+.tl::before{
+  content:""; position:absolute; left:7px; top:14px; bottom:14px; width:2px;
+  background:linear-gradient(var(--accent-weak-2), var(--line));
+  border-radius:2px;
+}
+.node{position:relative; padding:0 0 4px 30px; margin-bottom:14px}
+.node:last-child{margin-bottom:0}
+.node > .dot{
+  position:absolute; left:0; top:4px; width:16px; height:16px; border-radius:50%;
+  background:var(--surface); border:3px solid var(--accent); box-sizing:border-box; z-index:1;
+}
+.node.minor > .dot{
+  width:12px; height:12px; left:2px; top:6px; border-width:2px; border-color:var(--accent-weak-2);
+  background:var(--surface);
+}
+.node .time{
+  display:inline-block; font-family:var(--mono); font-size:.74rem; font-weight:600;
+  color:var(--accent-ink); background:var(--accent-weak); padding:1px 8px; border-radius:6px;
+  font-variant-numeric:tabular-nums; margin-bottom:5px; letter-spacing:-.01em;
+}
+.node h4{margin:0 0 3px; font-size:.97rem; font-weight:680; line-height:1.4}
+.node h4 .en{font-weight:400; font-size:.86em}
+.node .p{margin:3px 0 0; font-size:.875rem; color:var(--ink-2)}
+.node .p .en{font-size:.94em}
+
+/* 交通段 */
+.seg{
+  display:inline-flex; align-items:center; gap:7px; flex-wrap:wrap;
+  margin:2px 0; padding:5px 11px; border-radius:999px;
+  background:var(--surface-2); border:1px solid var(--line);
+  font-size:.82rem; color:var(--ink-2);
+}
+.seg .ico{color:var(--accent); width:16px; height:16px}
+.seg b{color:var(--ink); font-weight:600}
+.seg .dur{color:var(--ink-3); font-variant-numeric:tabular-nums}
+.node.move{padding-left:30px; margin-bottom:14px}
+.node.move > .rail{
+  position:absolute; left:1px; top:2px; width:14px; height:14px;
+}
+
+/* 地图链接 */
+.maplink{
+  display:inline-flex; align-items:center; gap:4px;
+  font-size:.78rem; font-weight:600; color:var(--accent-ink);
+  background:var(--accent-weak); padding:3px 9px; border-radius:7px;
+  margin-top:6px; margin-right:6px;
+}
+.maplink:hover{text-decoration:none; background:var(--accent-weak-2)}
+.maplink .ico{width:13px; height:13px}
+
+/* 详情折叠 */
+.detail{margin-top:8px; border:1px solid var(--line); border-radius:var(--radius-sm); background:var(--surface-2)}
+.detail > summary{
+  display:flex; align-items:center; gap:7px; padding:8px 11px;
+  font-size:.8rem; font-weight:650; color:var(--ink-2);
+}
+.detail > summary .ico:first-child{color:var(--accent); width:15px; height:15px}
+.detail > summary .chev{margin-left:auto; width:15px; height:15px}
+.detail .dt{padding:2px 12px 12px; font-size:.83rem; color:var(--ink-2); line-height:1.6}
+.detail .dt ul{margin:4px 0; padding-left:17px}
+.detail .dt li{margin:3px 0}
+.detail .dt b{color:var(--ink); font-weight:650}
+.price{color:var(--accent-ink); font-weight:650; font-variant-numeric:tabular-nums}
+
+/* 出发前确认 / 注意 callout */
+.confirm{
+  display:flex; gap:9px; align-items:flex-start;
+  margin:9px 0 2px; padding:9px 12px;
+  background:var(--warn-bg); border:1px solid var(--warn-line);
+  border-radius:var(--radius-sm); font-size:.83rem; color:var(--warn-ink); line-height:1.5;
+}
+.confirm .ico{flex:none; width:17px; height:17px; margin-top:1px; stroke-width:1.9}
+.confirm b{font-weight:750}
+
+/* =========================================================
+   Day5 硬规则 + GO/NO-GO
+   ========================================================= */
+.hardrule{
+  display:flex; gap:10px; align-items:center;
+  margin:6px 0 14px; padding:12px 14px;
+  background:var(--danger); color:#fff; border-radius:var(--radius-sm);
+  box-shadow:var(--shadow-sm); font-size:.9rem; line-height:1.4;
+}
+.hardrule .ico{flex:none; width:22px; height:22px; stroke-width:2}
+.hardrule b{font-weight:800}
+.hardrule .lk{display:block; font-size:.76rem; opacity:.92; margin-top:1px; font-weight:600}
+
+.lugg{
+  display:flex; gap:9px; align-items:flex-start;
+  margin:0 0 14px; padding:10px 13px;
+  background:var(--accent-weak); border-radius:var(--radius-sm);
+  font-size:.84rem; color:var(--accent-ink); line-height:1.5;
+}
+.lugg .ico{flex:none; width:17px; height:17px; margin-top:1px}
+.lugg b{color:var(--ink); font-weight:700}
+
+.gonogo-head{display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:13px}
+.gonogo-head .lab{font-size:.82rem; font-weight:700; color:var(--ink-2)}
+.seg-ctrl{display:inline-flex; background:var(--line-2); border-radius:999px; padding:4px; gap:2px}
+.seg-ctrl button{
+  border:0; background:transparent; cursor:pointer; font-family:inherit;
+  padding:8px 18px; border-radius:999px; font-size:.88rem; font-weight:700; color:var(--ink-3);
+  transition:background .18s, color .18s, box-shadow .18s;
+}
+.seg-ctrl button .ico{width:15px; height:15px; vertical-align:-.16em; margin-right:4px}
+.seg-ctrl button[aria-pressed="true"]{background:var(--surface); color:var(--accent-ink); box-shadow:var(--shadow-sm)}
+.seg-ctrl button.nogo[aria-pressed="true"]{color:var(--warn-ink)}
+
+.plan{display:none; animation:fade .26s ease}
+.plan.active{display:block}
+@media (prefers-reduced-motion: reduce){ .plan{animation:none} }
+@keyframes fade{from{opacity:0; transform:translateY(4px)} to{opacity:1; transform:none}}
+.plan-tag{
+  display:inline-flex; align-items:center; gap:6px; font-size:.74rem; font-weight:700;
+  letter-spacing:.04em; padding:4px 11px; border-radius:999px; margin-bottom:10px;
+}
+.plan-tag.go{background:var(--accent-weak); color:var(--accent-ink)}
+.plan-tag.nogo{background:var(--warn-bg); color:var(--warn-ink)}
+.cond{font-size:.78rem; color:var(--ink-3); font-weight:600; margin-left:2px}
+
+.rule-foot{
+  margin-top:16px; padding:11px 14px; border:1px dashed var(--danger);
+  border-radius:var(--radius-sm); color:var(--danger); background:var(--danger-bg);
+  font-size:.86rem; font-weight:700; display:flex; gap:8px; align-items:center;
+}
+.rule-foot .ico{flex:none; width:18px; height:18px; stroke-width:2}
+
+/* =========================================================
+   清单
+   ========================================================= */
+.checklist{padding:6px 16px 14px}
+.prog{display:flex; align-items:center; gap:11px; padding:12px 2px 8px}
+.prog .bar{flex:1; height:7px; border-radius:99px; background:var(--line-2); overflow:hidden}
+.prog .bar > i{display:block; height:100%; width:0; background:var(--accent); border-radius:99px; transition:width .35s ease}
+.prog .num{font-size:.78rem; font-weight:700; color:var(--ink-2); font-variant-numeric:tabular-nums; flex:none}
+.prog .reset{
+  flex:none; border:1px solid var(--line); background:var(--surface); color:var(--ink-3);
+  font-family:inherit; font-size:.74rem; font-weight:600; padding:5px 10px; border-radius:8px; cursor:pointer;
+}
+.prog .reset:active{transform:translateY(1px)}
+.chk{display:flex; gap:12px; align-items:flex-start; padding:12px 2px; border-top:1px solid var(--line-2)}
+.chk input{
+  appearance:none; -webkit-appearance:none; flex:none; margin:1px 0 0;
+  width:22px; height:22px; border:2px solid var(--line); border-radius:7px;
+  background:var(--surface); cursor:pointer; display:grid; place-items:center;
+  transition:border-color .15s, background .15s;
+}
+.chk input:checked{background:var(--accent); border-color:var(--accent)}
+.chk input::after{
+  content:""; width:11px; height:6px; border:2.4px solid #fff; border-top:0; border-right:0;
+  transform:rotate(-45deg) translateY(-1px) scale(0); transition:transform .15s ease;
+}
+.chk input:checked::after{transform:rotate(-45deg) translateY(-1px) scale(1)}
+.chk input:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+.chk label{font-size:.9rem; color:var(--ink); cursor:pointer; line-height:1.5}
+.chk label .sm{display:block; font-size:.78rem; color:var(--ink-3); margin-top:1px}
+.chk input:checked ~ label{color:var(--ink-3); text-decoration:line-through; text-decoration-color:var(--line)}
+.chk input:checked ~ label .sm{text-decoration:line-through}
+
+/* =========================================================
+   车程 / 链接 / 省钱
+   ========================================================= */
+.drive{padding:6px 16px 10px}
+.drive .r{
+  display:flex; align-items:center; gap:10px; padding:11px 2px; border-top:1px solid var(--line-2);
+  font-size:.88rem;
+}
+.drive .r:first-child{border-top:0}
+.drive .r .ico{color:var(--accent); width:16px; height:16px; flex:none}
+.drive .r .rt{flex:1; color:var(--ink)}
+.drive .r .rt .en{font-size:.86em}
+.drive .r .tm{flex:none; font-family:var(--mono); font-size:.82rem; font-weight:600; color:var(--accent-ink); font-variant-numeric:tabular-nums}
+.drive .note{font-size:.76rem; color:var(--ink-3); padding:9px 2px 2px}
+
+.links{padding:6px 8px 12px}
+.lnk{
+  display:flex; align-items:center; gap:11px; padding:13px 8px;
+  border-top:1px solid var(--line-2); font-size:.88rem;
+}
+.lnk:first-child{border-top:0}
+.lnk .ico{color:var(--accent); flex:none; width:17px; height:17px}
+.lnk .lt{flex:1; min-width:0}
+.lnk .lt b{display:block; color:var(--ink); font-weight:650}
+.lnk .lt span{display:block; font-size:.74rem; color:var(--ink-3); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.lnk .go{flex:none; color:var(--ink-3)}
+
+.save{padding:15px 16px; display:flex; gap:12px; align-items:flex-start}
+.save .ico{flex:none; color:var(--accent); width:20px; height:20px; margin-top:2px}
+.save .st b{font-weight:700}
+.save .st{font-size:.86rem; color:var(--ink-2); line-height:1.55}
+.save .st .opt{display:inline-block; font-size:.66rem; font-weight:700; letter-spacing:.05em; color:var(--accent-ink); background:var(--accent-weak); padding:2px 7px; border-radius:6px; margin-bottom:5px}
+
+/* =========================================================
+   敏感信息遮罩 + 工具条 + 页脚
+   ========================================================= */
+.sensitive{transition:filter .15s}
+body.hide-sensitive .sensitive{filter:blur(5px); user-select:none}
+
+.tools{display:flex; gap:9px; flex-wrap:wrap; margin-top:18px; padding:0 2px}
+.tbtn{
+  display:inline-flex; align-items:center; gap:7px;
+  border:1px solid var(--line); background:var(--surface); color:var(--ink-2);
+  font-family:inherit; font-size:.82rem; font-weight:600; padding:9px 14px; border-radius:10px; cursor:pointer;
+  box-shadow:var(--shadow-sm);
+}
+.tbtn .ico{width:16px; height:16px; color:var(--accent)}
+.tbtn:active{transform:translateY(1px)}
+.tbtn[aria-pressed="true"]{border-color:var(--accent); color:var(--accent-ink); background:var(--accent-weak)}
+
+footer{margin-top:30px; padding:18px 4px 6px; border-top:1px solid var(--line)}
+footer .disc{display:flex; gap:9px; font-size:.8rem; color:var(--ink-3); line-height:1.55}
+footer .disc .ico{flex:none; width:16px; height:16px; margin-top:1px}
+footer .sign{margin-top:14px; font-size:.74rem; color:var(--ink-3); display:flex; align-items:center; gap:7px}
+footer .sign .ico{width:14px; height:14px; color:var(--accent)}
+
+/* =========================================================
+   打印 / PDF
+   ========================================================= */
+@media print{
+  :root{--shadow:none; --shadow-sm:none}
+  body{background:#fff; color:#000; font-size:11pt; padding:0}
+  .topbar, .daynav, .tools, .prog .reset, .seg-ctrl, .maplink .ico{}
+  .topbar{position:static; backdrop-filter:none; background:#fff; border-bottom:2px solid #000}
+  .daynav{display:none}
+  .tools{display:none}
+  .day, .card, .quick{box-shadow:none; border:1px solid #bbb; break-inside:avoid}
+  details > .dbody, details .qbody, .detail .dt{display:block !important}
+  .chev{display:none}
+  .plan{display:block !important}     /* 打印时两套方案都显示 */
+  .seg-ctrl{display:none}
+  .gonogo-head .lab::after{content:" (GO 与 NO-GO 两套方案如下)"; font-weight:400; color:#555}
+  .hardrule{color:#000; border:2px solid #000; background:#fff}
+  .hardrule .ico{color:#000}
+  a{color:#000; text-decoration:none}
+  .lnk .lt span{white-space:normal}
+  body.hide-sensitive .sensitive{filter:none}
+  section{break-inside:auto}
+  .node{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ 图标精灵 (内联 SVG, 离线可用) ============ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-plane" viewBox="0 0 24 24"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2Z"/></symbol>
+  <symbol id="i-car" viewBox="0 0 24 24"><path d="M5 11l1.5-3.7C6.8 6.5 7.5 6 8.3 6h7.4c.8 0 1.5.5 1.8 1.3L19 11"/><path d="M3 16v-2.2c0-.5.2-1 .6-1.3L5 11h14l1.4 1.5c.4.3.6.8.6 1.3V16a1 1 0 0 1-1 1h-1"/><path d="M6 17H5a1 1 0 0 1-1-1"/><path d="M9 17h6"/><circle cx="7" cy="16.5" r="1.6"/><circle cx="17" cy="16.5" r="1.6"/></symbol>
+  <symbol id="i-train" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="12" rx="3"/><path d="M5 11h14"/><path d="M9 4v7M15 4v7"/><path d="M8 16l-2 4M16 16l2 4"/><circle class="fillc" cx="8.5" cy="13.5" r=".9"/><circle class="fillc" cx="15.5" cy="13.5" r=".9"/></symbol>
+  <symbol id="i-gondola" viewBox="0 0 24 24"><path d="M3 5h18"/><path d="M12 5v3"/><rect x="6.5" y="8" width="11" height="8" rx="2.2"/><path d="M6.5 11.5h11"/></symbol>
+  <symbol id="i-chair" viewBox="0 0 24 24"><path d="M3 5h18"/><path d="M9 5.3 8.4 9"/><path d="M7 9h6.5"/><path d="M13.5 9v3.5"/><path d="M9.5 12.5h4.5"/><circle class="fillc" cx="9" cy="5" r="1.2"/></symbol>
+  <symbol id="i-walk" viewBox="0 0 24 24"><circle cx="13" cy="4.5" r="1.7"/><path d="M12.5 7 10 12l3 2.2L14.5 21"/><path d="M10 12 6.5 13 5 11"/><path d="M13 14.2 11 21"/></symbol>
+  <symbol id="i-bus" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="13" rx="3"/><path d="M4 12h16"/><path d="M7 17v2M17 17v2"/><circle class="fillc" cx="8" cy="14.5" r=".9"/><circle class="fillc" cx="16" cy="14.5" r=".9"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.8-6.5-10.5a6.5 6.5 0 0 1 13 0C18.5 15.2 12 21 12 21Z"/><circle cx="12" cy="10.5" r="2.4"/></symbol>
+  <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3.5 2.6 19.5a1 1 0 0 0 .9 1.5h17a1 1 0 0 0 .9-1.5L12 3.5Z"/><path d="M12 9.5v4.5"/><circle class="fillc" cx="12" cy="17.4" r="1"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M12 7.2V12l3.2 2"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9.5 12 15.5 18 9.5"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M12 11v5.2"/><circle class="fillc" cx="12" cy="7.8" r="1"/></symbol>
+  <symbol id="i-mtn" viewBox="0 0 24 24"><path d="M3 19 9.5 7l4 6.5 2-3L21 19Z"/><path d="m8 11 1.5 2.6"/></symbol>
+  <symbol id="i-ticket" viewBox="0 0 24 24"><path d="M3 8.5A2 2 0 0 1 5 6.5h14a2 2 0 0 1 2 2 1.8 1.8 0 0 0 0 3.6 2 2 0 0 1-2 2H5a2 2 0 0 1-2-2 1.8 1.8 0 0 0 0-3.6Z"/><path d="M14 6.7v10.6" stroke-dasharray="1.6 2.2"/></symbol>
+  <symbol id="i-bed" viewBox="0 0 24 24"><path d="M3 7v11"/><path d="M3 18h18"/><path d="M21 18v-4a3 3 0 0 0-3-3H3"/><path d="M7 11V9a1.5 1.5 0 0 1 1.5-1.5H12A1.5 1.5 0 0 1 13.5 9v2"/></symbol>
+  <symbol id="i-print" viewBox="0 0 24 24"><path d="M6.5 9V3.5h11V9"/><path d="M6.5 17.5H5A2 2 0 0 1 3 15.5v-3.5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v3.5a2 2 0 0 1-2 2h-1.5"/><rect x="6.5" y="14.5" width="11" height="6" rx="1"/></symbol>
+  <symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6"/><path d="M20 4 11.5 12.5"/><path d="M19 13.5V19a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 19V6.5A1.5 1.5 0 0 1 5 5h5.5"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.6"/></symbol>
+  <symbol id="i-arr" viewBox="0 0 24 24"><path d="M5 12h13"/><path d="m13 6 6 6-6 6"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4"/><path d="M5 4.5h11l-2 3 2 3H5"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2.4"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><rect x="5" y="7.5" width="14" height="12.5" rx="2.4"/><path d="M9 7.5V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v1.5"/><path d="M9.5 11.5v5M14.5 11.5v5"/></symbol>
+</svg>
+
+<!-- ============ 吸顶栏 ============ -->
+<header class="topbar">
+  <div class="masthead">
+    <div class="mark" aria-hidden="true"><svg class="ico"><use href="#i-mtn"/></svg></div>
+    <div class="brand">
+      <b>瑞士自驾</b>
+      <span>2026.6.26 → 6.30 · 4 人 · 苏黎世进出</span>
+    </div>
+    <span class="today-flag" id="todayFlag"><span class="dot"></span><span id="todayFlagTxt">今日</span></span>
+  </div>
+  <nav class="daynav" id="daynav" aria-label="按天快速跳转">
+    <a class="pill" href="#day-1" data-day="1"><b>D1</b>6/26 五</a>
+    <a class="pill" href="#day-2" data-day="2"><b>D2</b>6/27 六</a>
+    <a class="pill" href="#day-3" data-day="3"><b>D3</b>6/28 日</a>
+    <a class="pill" href="#day-4" data-day="4"><b>D4</b>6/29 一</a>
+    <a class="pill" href="#day-5" data-day="5"><b>D5</b>6/30 二</a>
+  </nav>
+</header>
+
+<main class="wrap">
+
+  <!-- ============ 行程一句话 + 路线 ============ -->
+  <div class="card intro">
+    <p><b>五天阿尔卑斯自驾环线。</b>苏黎世落地取车,卢塞恩与瑞吉半山起步,经布里恩茨、格林德瓦,扎进劳特布龙嫩山谷,Day 5 视天气机动上少女峰,再绕回苏黎世还车飞回伦敦。</p>
+    <div class="route" aria-label="路线概览">
+      <span class="stop"><svg class="ico"><use href="#i-plane"/></svg>苏黎世 <span class="en">ZRH</span></span>
+      <span class="arr"><svg class="ico"><use href="#i-arr"/></svg></span>
+      <span class="stop">卢塞恩 <span class="en">Luzern</span></span>
+      <span class="arr"><svg class="ico"><use href="#i-arr"/></svg></span>
+      <span class="stop">瑞吉 <span class="en">Rigi</span></span>
+      <span class="arr"><svg class="ico"><use href="#i-arr"/></svg></span>
+      <span class="stop">布里恩茨 <span class="en">Brienz</span></span>
+      <span class="arr"><svg class="ico"><use href="#i-arr"/></svg></span>
+      <span class="stop">格林德瓦 <span class="en">Grindelwald</span></span>
+      <span class="arr"><svg class="ico"><use href="#i-arr"/></svg></span>
+      <span class="stop">温根 <span class="en">Wengen</span></span>
+      <span class="arr"><svg class="ico"><use href="#i-arr"/></svg></span>
+      <span class="stop"><svg class="ico"><use href="#i-mtn"/></svg>少女峰 <span class="en">Jungfraujoch</span></span>
+      <span class="arr"><svg class="ico"><use href="#i-arr"/></svg></span>
+      <span class="stop"><svg class="ico"><use href="#i-plane"/></svg>苏黎世 <span class="en">ZRH</span></span>
+    </div>
+  </div>
+
+  <!-- ============ 速查卡 ============ -->
+  <section>
+    <details class="card quick" id="quick" open>
+      <summary>
+        <svg class="ico"><use href="#i-ticket"/></svg>
+        速查 · 机票 / 租车 / 住宿
+        <svg class="ico chev"><use href="#i-chev"/></svg>
+      </summary>
+      <div class="qbody">
+
+        <div class="qcard">
+          <h3><svg class="ico"><use href="#i-plane"/></svg>机票 <span class="en">Swiss 瑞士航空</span><span class="tag">直飞</span></h3>
+          <div class="kv">
+            <div class="row"><span class="k">去程</span><span class="v"><b>6/26 周五 LX433</b> · London Gatwick (LGW) <b>18:35</b> → Zürich (ZRH) <b>21:20</b> · 直飞 1h45</span></div>
+            <div class="row"><span class="k">回程</span><span class="v"><b>6/30 周二 LX432</b> · Zürich (ZRH) <b>17:10</b> → London Gatwick (LGW) <b>17:50</b> · 1h40</span></div>
+          </div>
+        </div>
+
+        <div class="qcard">
+          <h3><svg class="ico"><use href="#i-car"/></svg>租车 <span class="en">Sixt</span><span class="tag">订单 <span class="sensitive">见预订确认</span></span></h3>
+          <div class="kv">
+            <div class="row"><span class="k">取车</span><span class="v"><b>6/27 周六 12:00</b> · Zurich Airport (Kloten), Car Rental Center, level 1</span></div>
+            <div class="row"><span class="k">还车</span><span class="v"><b>6/30 周二 15:30</b> · Zurich Airport (Kloten), Parking 3, 2 楼</span></div>
+            <div class="row"><span class="k">车型</span><span class="v">Compact Elite SUV(Alfa Romeo Junior 或同级)· 自动挡 · 不限里程 · 含 LDW</span></div>
+            <div class="row"><span class="k">费用</span><span class="v">已预付 <b class="price">CHF 499.72</b> · 任意油量还车 · <b>取车需本人名下实体信用卡</b></span></div>
+          </div>
+        </div>
+
+        <div class="qcard">
+          <h3><svg class="ico"><use href="#i-bed"/></svg>住宿 <span class="en">4 晚</span></h3>
+          <div class="kv">
+            <div class="stay">
+              <span class="when">6/26 → 27</span>
+              <span class="det"><b>Dorint Airport-Hotel Zürich</b>
+                <span class="meta">Riethofstrasse 40, Opfikon 8152 · 订单 <span class="sensitive">见预订确认</span> · 入住 14:00-24:00 / 退房 10:00-12:00</span>
+                <a class="maplink" data-q="Dorint Airport-Hotel Zürich Opfikon"><svg class="ico"><use href="#i-pin"/></svg>地图</a></span>
+            </div>
+            <div class="stay">
+              <span class="when">6/27 → 28</span>
+              <span class="det"><b>Hotel Lindenhof <span class="en">by Crossworld AG</span></b>
+                <span class="meta">布里恩茨 Brienz · 订单 <span class="sensitive">见预订确认</span> · PIN <span class="sensitive">见入住信息</span></span>
+                <a class="maplink" data-q="Hotel Lindenhof Brienz"><svg class="ico"><use href="#i-pin"/></svg>地图</a></span>
+            </div>
+            <div class="stay">
+              <span class="when">6/28 → 29</span>
+              <span class="det"><b>Hotel Hirschen <span class="en">Grindelwald</span></b>
+                <span class="meta">格林德瓦 · 订单 <span class="sensitive">见预订确认</span> · PIN <span class="sensitive">见入住信息</span></span>
+                <a class="maplink" data-q="Hotel Hirschen Grindelwald"><svg class="ico"><use href="#i-pin"/></svg>地图</a></span>
+            </div>
+            <div class="stay">
+              <span class="when">6/29 → 30</span>
+              <span class="det"><b>Braunbär Hotel &amp; Spa</b>
+                <span class="meta">前 Alpine Sunstar · 温根 Wengen · 订单 <span class="sensitive">见预订确认</span></span>
+                <a class="maplink" data-q="Braunbär Hotel Wengen"><svg class="ico"><use href="#i-pin"/></svg>地图</a></span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </details>
+  </section>
+
+  <!-- ============ 五天 ============ -->
+  <section>
+    <div class="sec-head"><h2>五天行程</h2><span class="sub">点开每天 · 手机端一次展开一天</span></div>
+
+    <!-- ===== DAY 1 ===== -->
+    <details class="day" id="day-1" data-day="1">
+      <summary>
+        <span class="daynum"><span class="n">1</span><span class="l">DAY</span></span>
+        <span class="dsum">
+          <span class="dwhen">6/26 周五</span>
+          <h2>抵达苏黎世 · 当天无车</h2>
+          <span class="modes"><svg class="ico"><use href="#i-plane"/></svg><svg class="ico"><use href="#i-bus"/></svg></span>
+        </span>
+        <svg class="ico chev"><use href="#i-chev"/></svg>
+      </summary>
+      <div class="dbody">
+        <div class="tl">
+          <div class="node">
+            <span class="dot"></span>
+            <span class="time">21:20</span>
+            <h4>苏黎世机场落地 <span class="en">Zürich Airport (ZRH)</span></h4>
+            <p class="p">航班 LX433,自伦敦盖特威克 <span class="en">London Gatwick (LGW)</span> 直飞 1h45。</p>
+          </div>
+          <div class="node move">
+            <span class="dot"></span>
+            <span class="seg"><svg class="ico"><use href="#i-bus"/></svg><b>酒店班车 / 打车</b><span class="dur">约 5-10 分钟</span></span>
+            <p class="p">机场旁 Opfikon,很近。前台开到 24:00。</p>
+          </div>
+          <div class="node">
+            <span class="dot"></span>
+            <h4>入住 Dorint Airport-Hotel <span class="en">Zürich</span></h4>
+            <p class="p">放下行李休息,养精蓄锐。今晚不用开车。</p>
+            <a class="maplink" data-q="Dorint Airport-Hotel Zürich Opfikon"><svg class="ico"><use href="#i-pin"/></svg>在 Google 地图打开</a>
+            <details class="detail">
+              <summary><svg class="ico"><use href="#i-info"/></svg>详情 · 地址 / 时间<svg class="ico chev"><use href="#i-chev"/></svg></summary>
+              <div class="dt">
+                <ul>
+                  <li>地址:Riethofstrasse 40, Opfikon 8152</li>
+                  <li>入住 14:00-24:00 · 退房 10:00-12:00</li>
+                  <li>订单号 <span class="sensitive">见预订确认</span></li>
+                </ul>
+              </div>
+            </details>
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <!-- ===== DAY 2 ===== -->
+    <details class="day" id="day-2" data-day="2">
+      <summary>
+        <span class="daynum"><span class="n">2</span><span class="l">DAY</span></span>
+        <span class="dsum">
+          <span class="dwhen">6/27 周六</span>
+          <h2>卢塞恩 + 瑞吉半山 → 宿布里恩茨</h2>
+          <span class="modes"><svg class="ico"><use href="#i-car"/></svg><svg class="ico"><use href="#i-gondola"/></svg></span>
+        </span>
+        <svg class="ico chev"><use href="#i-chev"/></svg>
+      </summary>
+      <div class="dbody">
+        <div class="tl">
+          <div class="node">
+            <span class="dot"></span>
+            <span class="time">上午</span>
+            <h4>Dorint 从容退房</h4>
+            <p class="p">退房窗口 10:00-12:00,不用赶。</p>
+          </div>
+          <div class="node">
+            <span class="dot"></span>
+            <span class="time">12:00</span>
+            <h4>机场取车 <span class="en">Sixt</span></h4>
+            <p class="p">Car Rental Center, level 1。</p>
+            <details class="detail">
+              <summary><svg class="ico"><use href="#i-car"/></svg>详情 · 车 / 费用 / 证件<svg class="ico chev"><use href="#i-chev"/></svg></summary>
+              <div class="dt">
+                <ul>
+                  <li>订单 <span class="sensitive">见预订确认</span></li>
+                  <li>车型 Compact Elite SUV(Alfa Romeo Junior 或同级)· 自动挡 · 不限里程 · 含 LDW</li>
+                  <li>已预付 <span class="price">CHF 499.72</span> · 任意油量还车</li>
+                  <li><b>取车需本人名下实体信用卡</b></li>
+                </ul>
+              </div>
+            </details>
+          </div>
+          <div class="node move">
+            <span class="dot"></span>
+            <span class="seg"><svg class="ico"><use href="#i-car"/></svg><b>ZRH → 卢塞恩</b><span class="dur">约 50 分钟</span></span>
+          </div>
+          <div class="node">
+            <span class="dot"></span>
+            <h4>卢塞恩老城 <span class="en">Luzern Altstadt</span></h4>
+            <p class="p">约 2-2.5h 含午餐。卡佩尔廊桥 <span class="en">Kapellbrücke</span>、狮子纪念碑 <span class="en">Löwendenkmal</span>、湖滨。停市中心停车场。</p>
+            <a class="maplink" data-q="Kapellbrücke Luzern"><svg class="ico"><use href="#i-pin"/></svg>卡佩尔廊桥</a>
+            <a class="maplink" data-q="Löwendenkmal Luzern"><svg class="ico"><use href="#i-pin"/></svg>狮子纪念碑</a>
+          </div>
+          <div class="node move">
+            <span class="dot"></span>
+            <span class="seg"><svg class="ico"><use href="#i-car"/></svg><b>卢塞恩 → 韦吉斯 Weggis</b><span class="dur">约 30 分钟</span></span>
+            <p class="p">湖边小镇,缆车站在此。</p>
+          </div>
+          <div class="node move">
+            <span class="dot"></span>
+            <span class="seg"><svg class="ico"><use href="#i-gondola"/></svg><b>缆车 Weggis-Rigi Kaltbad</b><span class="dur">约 10 分钟 · 每 30 分一班</span></span>
+          </div>
+          <div class="node">
+            <span class="dot"></span>
+            <h4>瑞吉卡尔特巴德 <span class="en">Rigi Kaltbad</span> 半山 <span class="en">约 1,440m</span></h4>
+            <p class="p">只到半山。村广场、矿泉浴场 <span class="en">Mineralbad &amp; Spa</span>、Känzeli 观景点。停留约 1h。</p>
+            <a class="maplink" data-q="Weggis Luftseilbahn"><svg class="ico"><use href="#i-pin"/></svg>韦吉斯缆车站</a>
+            <div class="confirm">
+              <svg class="ico"><use href="#i-warn"/></svg>
+              <span><b>出发前确认末班车。</b>末班下山约 19:10-19:25,别误车;首班上行约 06:40。</span>
+            </div>
+            <details class="detail">
+              <summary><svg class="ico"><use href="#i-ticket"/></svg>票价<svg class="ico chev"><use href="#i-chev"/></svg></summary>
+              <div class="dt">
+                <ul>
+                  <li>单程 <span class="price">CHF 36</span> / 往返 <span class="price">CHF 58</span></li>
+                  <li>Swiss Travel Pass 免费 · 半价卡 50%</li>
+                </ul>
+              </div>
+            </details>
+          </div>
+          <div class="node move">
+            <span class="dot"></span>
+            <span class="seg"><svg class="ico"><use href="#i-car"/></svg><b>韦吉斯 / 卢塞恩 → 布里恩茨</b><span class="dur">约 1h05 · 约 55km</span></span>
+            <p class="p">翻 Brünig 山口 <span class="en">(Brünigpass)</span>。</p>
+          </div>
+          <div class="node">
+            <span class="dot"></span>
+            <h4>入住 Hotel Lindenhof · 布里恩茨晚餐</h4>
+            <a class="maplink" data-q="Hotel Lindenhof Brienz"><svg class="ico"><use href="#i-pin"/></svg>在 Google 地图打开</a>
+            <details class="detail">
+              <summary><svg class="ico"><use href="#i-bed"/></svg>详情 · 订单 / PIN<svg class="ico chev"><use href="#i-chev"/></svg></summary>
+              <div class="dt"><ul><li>订单 <span class="sensitive">见预订确认</span></li><li>门锁 PIN <span class="sensitive">见入住信息</span></li></ul></div>
+            </details>
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <!-- ===== DAY 3 ===== -->
+    <details class="day" id="day-3" data-day="3">
+      <summary>
+        <span class="daynum"><span class="n">3</span><span class="l">DAY</span></span>
+        <span class="dsum">
+          <span class="dwhen">6/28 周日</span>
+          <h2>布里恩茨罗特洪 + 伊瑟尔特瓦尔德 → 宿格林德瓦</h2>
+          <span class="modes"><svg class="ico"><use href="#i-train"/></svg><svg class="ico"><use href="#i-car"/></svg></span>
+        </span>
+        <svg class="ico chev"><use href="#i-chev"/></svg>
+      </summary>
+      <div class="dbody">
+        <div class="tl">
+          <div class="node">
+            <span class="dot"></span>
+            <span class="time">上午</span>
+            <h4>布里恩茨罗特洪蒸汽齿轨火车 <span class="en">Brienz Rothorn Bahn</span></h4>
+            <p class="p">登顶季 6/6-10/25,开放 ✓。</p>
+            <div class="confirm">
+              <svg class="ico"><use href="#i-warn"/></svg>
+              <span><b>出发前确认首班车。</b>布里恩茨首班 <b>08:36</b>(07:36 那班 6 月不运行)。上山约 1h 到 Rothorn Kulm。</span>
+            </div>
+          </div>
+          <div class="node move">
+            <span class="dot"></span>
+            <span class="seg"><svg class="ico"><use href="#i-train"/></svg><b>蒸汽齿轨上山</b><span class="dur">约 1h</span></span>
+          </div>
+          <div class="node">
+            <span class="dot"></span>
+            <h4>Rothorn Kulm <span class="en">2,244m</span></h4>
+            <p class="p">山顶最少停留约 30 分钟。往返约 3h,午前回到布里恩茨。</p>
+            <a class="maplink" data-q="Brienz Rothorn Bahn"><svg class="ico"><use href="#i-pin"/></svg>布里恩茨罗特洪</a>
+            <div class="confirm">
+              <svg class="ico"><use href="#i-warn"/></svg>
+              <span><b>Rothorn Kulm 末班下山 17:40。</b>别错过。</span>
+            </div>
+            <details class="detail">
+              <summary><svg class="ico"><use href="#i-ticket"/></svg>票价 / 订座 / 购票规则<svg class="ico chev"><use href="#i-chev"/></svg></summary>
+              <div class="dt">
+                <ul>
+                  <li>往返 <span class="price">CHF 98</span></li>
+                  <li>座位保证 <span class="price">+CHF 8/人</span>(建议预订)</li>
+                  <li>Swiss Travel Pass / 半价卡 50%(→ <span class="price">CHF 49</span>)</li>
+                  <li>检票口开车前 30 分钟开放;座位预订不可退改</li>
+                  <li><b>SBB 车票在其闸机不可用</b>,请走 BRB 网店或布里恩茨车站购票</li>
+                </ul>
+              </div>
+            </details>
+          </div>
+          <div class="node">
+            <span class="dot"></span>
+            <span class="time">下午</span>
+            <h4>自驾湖区两站</h4>
+            <p class="p"><b>伊瑟尔特瓦尔德 <span class="en">Iseltwald</span></b>:《爱的迫降》木栈桥;有少量入场 / 停车费,车位有限,<b>建议早到</b>。</p>
+            <a class="maplink" data-q="Iseltwald"><svg class="ico"><use href="#i-pin"/></svg>伊瑟尔特瓦尔德</a>
+            <p class="p" style="margin-top:9px"><b>龙疆 <span class="en">Lungern</span></b>:翡翠湖 <span class="en">Lungerersee</span> 观景。有时间再逛布里恩茨湖滨。</p>
+            <a class="maplink" data-q="Lungerersee"><svg class="ico"><use href="#i-pin"/></svg>龙疆翡翠湖</a>
+          </div>
+          <div class="node move">
+            <span class="dot"></span>
+            <span class="seg"><svg class="ico"><use href="#i-car"/></svg><b>布里恩茨 → 格林德瓦</b><span class="dur">约 50 分钟 · 约 38km</span></span>
+          </div>
+          <div class="node">
+            <span class="dot"></span>
+            <h4>入住 Hotel Hirschen · 格林德瓦</h4>
+            <a class="maplink" data-q="Hotel Hirschen Grindelwald"><svg class="ico"><use href="#i-pin"/></svg>在 Google 地图打开</a>
+            <details class="detail">
+              <summary><svg class="ico"><use href="#i-bed"/></svg>详情 · 订单 / PIN<svg class="ico chev"><use href="#i-chev"/></svg></summary>
+              <div class="dt"><ul><li>订单 <span class="sensitive">见预订确认</span></li><li>门锁 PIN <span class="sensitive">见入住信息</span></li></ul></div>
+            </details>
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <!-- ===== DAY 4 ===== -->
+    <details class="day" id="day-4" data-day="4">
+      <summary>
+        <span class="daynum"><span class="n">4</span><span class="l">DAY</span></span>
+        <span class="dsum">
+          <span class="dwhen">6/29 周一</span>
+          <h2>格林德瓦 First + 巴哈尔普湖 → 宿温根</h2>
+          <span class="modes"><svg class="ico"><use href="#i-gondola"/></svg><svg class="ico"><use href="#i-walk"/></svg><svg class="ico"><use href="#i-car"/></svg><svg class="ico"><use href="#i-train"/></svg></span>
+        </span>
+        <svg class="ico chev"><use href="#i-chev"/></svg>
+      </summary>
+      <div class="dbody">
+        <div class="tl">
+          <div class="node move">
+            <span class="dot"></span>
+            <span class="seg"><svg class="ico"><use href="#i-walk"/></svg><b>酒店 → First 缆车站</b><span class="dur">步行约 10 分钟</span></span>
+            <p class="p">或乘 121 路巴士。缆车站 <span class="en">Firstbahn</span>。</p>
+          </div>
+          <div class="node move">
+            <span class="dot"></span>
+            <span class="seg"><svg class="ico"><use href="#i-gondola"/></svg><b>First 缆车 Firstbahn 上山</b><span class="dur">约 25 分钟</span></span>
+            <p class="p">经 Bort、Schreckfeld,直上 First <span class="en">2,168m</span>。</p>
+            <a class="maplink" data-q="Firstbahn Grindelwald"><svg class="ico"><use href="#i-pin"/></svg>First 缆车站</a>
+            <div class="confirm">
+              <svg class="ico"><use href="#i-warn"/></svg>
+              <span><b>出发前确认末班缆车。</b>夏季约 08:00-18:00,末班下行约 18:30。</span>
+            </div>
+            <details class="detail">
+              <summary><svg class="ico"><use href="#i-ticket"/></svg>票价<svg class="ico chev"><use href="#i-chev"/></svg></summary>
+              <div class="dt"><ul>
+                <li>往返约 <span class="price">CHF 76</span></li>
+                <li>Swiss Travel Pass / 半价卡 50% · Jungfrau Travel Pass 免费</li>
+                <li>建议网上先订省排队</li>
+              </ul></div>
+            </details>
+          </div>
+          <div class="node">
+            <span class="dot"></span>
+            <h4>First 山顶 <span class="en">2,168m</span></h4>
+            <p class="p"><b>First 悬崖栈道 <span class="en">First Cliff Walk</span></b>:站旁步行约 20 分钟,免费。</p>
+            <p class="p" style="margin-top:8px"><b>巴哈尔普湖 <span class="en">Bachalpsee</span> 徒步</b>:平缓宽路,单程约 1h(来回约 2h)。</p>
+            <a class="maplink" data-q="Bachalpsee"><svg class="ico"><use href="#i-pin"/></svg>巴哈尔普湖</a>
+            <p class="p" style="margin-top:8px">可选项目:First Flyer / Glider / Mountain Cart 等。</p>
+          </div>
+          <div class="node move">
+            <span class="dot"></span>
+            <span class="seg"><svg class="ico"><use href="#i-gondola"/></svg><b>缆车下山</b></span>
+            <span class="seg"><svg class="ico"><use href="#i-car"/></svg><b>格林德瓦 → 劳特布龙嫩</b><span class="dur">约 35-40 分钟 · 约 25km</span></span>
+            <p class="p">经 Zweilütschinen。</p>
+          </div>
+          <div class="node">
+            <span class="dot"></span>
+            <h4>车停劳特布龙嫩火车站停车楼 <span class="en">Lauterbrunnen</span></h4>
+            <p class="p">多层停车楼,约 <span class="price">CHF 14/天</span>,就在站下方。<b>车今晚停这里。</b>如需预订:+41 33 828 74 00。</p>
+            <a class="maplink" data-q="Lauterbrunnen Bahnhof"><svg class="ico"><use href="#i-pin"/></svg>劳特布龙嫩车站</a>
+          </div>
+          <div class="node move">
+            <span class="dot"></span>
+            <span class="seg"><svg class="ico"><use href="#i-train"/></svg><b>WAB 火车 劳特布龙嫩 → 温根</b><span class="dur">约 15 分钟 · 班次密集</span></span>
+          </div>
+          <div class="node">
+            <span class="dot"></span>
+            <h4>入住 Braunbär · 温根 <span class="en">Wengen</span></h4>
+            <p class="p">前 Alpine Sunstar。无车小镇,火车直达。</p>
+            <a class="maplink" data-q="Braunbär Hotel Wengen"><svg class="ico"><use href="#i-pin"/></svg>在 Google 地图打开</a>
+            <details class="detail">
+              <summary><svg class="ico"><use href="#i-bed"/></svg>详情 · 订单<svg class="ico chev"><use href="#i-chev"/></svg></summary>
+              <div class="dt"><ul><li>订单 <span class="sensitive">见预订确认</span></li></ul></div>
+            </details>
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <!-- ===== DAY 5 ===== -->
+    <details class="day" id="day-5" data-day="5">
+      <summary>
+        <span class="daynum"><span class="n">5</span><span class="l">DAY</span></span>
+        <span class="dsum">
+          <span class="dwhen">6/30 周二</span>
+          <h2>少女峰(机动)→ 还车 + 返程</h2>
+          <span class="modes"><svg class="ico"><use href="#i-train"/></svg><svg class="ico"><use href="#i-mtn"/></svg><svg class="ico"><use href="#i-car"/></svg><svg class="ico"><use href="#i-plane"/></svg></span>
+        </span>
+        <svg class="ico chev"><use href="#i-chev"/></svg>
+      </summary>
+      <div class="dbody">
+
+        <div class="hardrule">
+          <svg class="ico"><use href="#i-lock"/></svg>
+          <span>硬规则:<b>最晚 12:30 必须开车离开劳特布龙嫩</b>
+            <span class="lk">还车 15:30(ZRH Parking 3)· 航班 LX432 17:10 · 劳特布龙嫩到机场约 2h(留余量按 2.5h)</span>
+          </span>
+        </div>
+
+        <div class="lugg">
+          <svg class="ico"><use href="#i-bag"/></svg>
+          <span><b>行李:</b>上午 Braunbär 退房后,行李寄存酒店,<b>下山经温根时取</b>(温根在下山线路上)。劳特布龙嫩站也有行李寄存 CHF 8/件,07:20-17:00。</span>
+        </div>
+
+        <div class="gonogo-head">
+          <span class="lab">今天怎么走?</span>
+          <div class="seg-ctrl" role="group" aria-label="Day 5 方案切换">
+            <button type="button" id="btnGo" data-plan="go" aria-pressed="true"><svg class="ico"><use href="#i-mtn"/></svg>GO 上少女峰</button>
+            <button type="button" id="btnNogo" class="nogo" data-plan="nogo" aria-pressed="false"><svg class="ico"><use href="#i-walk"/></svg>NO-GO 谷底慢游</button>
+          </div>
+        </div>
+
+        <!-- GO -->
+        <div class="plan plan-go active" id="planGo">
+          <span class="plan-tag go"><svg class="ico"><use href="#i-mtn"/></svg>GO · 上少女峰</span>
+          <span class="cond">条件:天气好且赶上首班才执行</span>
+          <div class="tl" style="margin-top:10px">
+            <div class="node">
+              <span class="dot"></span>
+              <span class="time">约 06:30</span>
+              <h4>温根出发</h4>
+            </div>
+            <div class="node move">
+              <span class="dot"></span>
+              <span class="seg"><svg class="ico"><use href="#i-train"/></svg><b>WAB 温根 → 小夏戴克 Kleine Scheidegg</b><span class="dur">约 30-40 分钟</span></span>
+              <span class="seg"><svg class="ico"><use href="#i-train"/></svg><b>换少女峰铁路 Jungfrau Railway → 峰顶</b></span>
+              <div class="confirm">
+                <svg class="ico"><use href="#i-warn"/></svg>
+                <span><b>出发前确认首班车。</b>小夏戴克 → 峰顶首班约 <b>08:00</b>,约 08:35-08:50 到顶。务必赶最早一班。</span>
+              </div>
+            </div>
+            <div class="node">
+              <span class="dot"></span>
+              <span class="time">约 08:45</span>
+              <h4>少女峰 <span class="en">Jungfraujoch · 3,454m</span></h4>
+              <p class="p">斯芬克斯观景台 <span class="en">Sphinx</span>、冰宫 <span class="en">Ice Palace</span>、阿莱奇冰川 <span class="en">Aletsch Glacier</span>。停留约 1.5h。</p>
+              <a class="maplink" data-q="Jungfraujoch"><svg class="ico"><use href="#i-pin"/></svg>少女峰</a>
+              <div class="confirm">
+                <svg class="ico"><use href="#i-warn"/></svg>
+                <span><b>座位预订强制(5/1-10/31)</b>,CHF 10/人,针对小夏戴克 ↔ 峰顶段。jungfrau.ch/seatreservation 预订;出发前 45 分钟内可改签,前一天可免费退。<b>务必订最早一班。</b></span>
+              </div>
+            </div>
+            <div class="node move">
+              <span class="dot"></span>
+              <span class="time">约 10:30</span>
+              <span class="seg"><svg class="ico"><use href="#i-train"/></svg><b>下撤 → 小夏戴克 → 温根取行李</b><span class="dur">约 40 分钟</span></span>
+              <span class="seg"><svg class="ico"><use href="#i-train"/></svg><b>WAB 温根 → 劳特布龙嫩</b><span class="dur">约 15 分钟</span></span>
+              <p class="p">约 12:00-12:15 回到车。</p>
+            </div>
+            <div class="node">
+              <span class="dot"></span>
+              <span class="seg"><svg class="ico"><use href="#i-car"/></svg><b>开车去机场</b></span>
+              <p class="p">15:30 还车 · 17:10 起飞。</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- NO-GO -->
+        <div class="plan plan-nogo" id="planNogo">
+          <span class="plan-tag nogo"><svg class="ico"><use href="#i-walk"/></svg>NO-GO · 谷底慢游</span>
+          <span class="cond">条件:天气差或没赶上首班</span>
+          <div class="tl" style="margin-top:10px">
+            <div class="node">
+              <span class="dot"></span>
+              <h4>施陶河瀑布 <span class="en">Staubbach Falls</span></h4>
+              <p class="p">村内,免费;步道 5-10 月开放。</p>
+              <a class="maplink" data-q="Staubbach Falls Lauterbrunnen"><svg class="ico"><use href="#i-pin"/></svg>施陶河瀑布</a>
+            </div>
+            <div class="node">
+              <span class="dot"></span>
+              <h4>或 Trümmelbach 冰川瀑布 <span class="en">Trümmelbach Falls</span></h4>
+              <p class="p">开放 09:00-17:00;往 Stechelberg 方向 5 分钟有大型免费停车场;参观 &lt;1h,山体内瀑布。</p>
+              <a class="maplink" data-q="Trümmelbach Falls"><svg class="ico"><use href="#i-pin"/></svg>Trümmelbach 瀑布</a>
+            </div>
+            <div class="node">
+              <span class="dot"></span>
+              <span class="time">12:00-12:30</span>
+              <span class="seg"><svg class="ico"><use href="#i-car"/></svg><b>出发去机场</b></span>
+              <p class="p">15:30 还车 · 17:10 起飞。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="rule-foot">
+          <svg class="ico"><use href="#i-flag"/></svg>
+          决策规则:无论上不上山,<b style="margin:0 3px">12:30 必须上路</b>。
+        </div>
+
+        <!-- 返程公共段 -->
+        <div class="tl" style="margin-top:18px">
+          <div class="node">
+            <span class="dot"></span>
+            <span class="time">15:30</span>
+            <h4>还车 <span class="en">Sixt</span></h4>
+            <p class="p">Zurich Airport (Kloten), Parking 3, 2 楼。任意油量还车。</p>
+          </div>
+          <div class="node">
+            <span class="dot"></span>
+            <span class="time">17:10</span>
+            <h4>起飞 LX432 → 伦敦盖特威克 <span class="en">LGW 17:50</span></h4>
+          </div>
+        </div>
+
+      </div>
+    </details>
+
+  </section>
+
+  <!-- ============ 出发前清单 ============ -->
+  <section>
+    <div class="sec-head"><h2>出发前清单</h2><span class="sub">勾选状态本机保存</span></div>
+    <div class="card checklist">
+      <div class="prog">
+        <span class="num" id="progNum">0 / 8</span>
+        <span class="bar"><i id="progBar"></i></span>
+        <button class="reset" id="resetChk" type="button">重置</button>
+      </div>
+      <div class="chk"><input type="checkbox" id="ck1"><label for="ck1">预订少女峰座位<span class="sm">jungfrau.ch/seatreservation · 选最早一班</span></label></div>
+      <div class="chk"><input type="checkbox" id="ck2"><label for="ck2">预订布里恩茨罗特洪座位保证<span class="sm">08:36 那班 · +CHF 8/人</span></label></div>
+      <div class="chk"><input type="checkbox" id="ck3"><label for="ck3">下载并登录 SBB Mobile app<span class="sm">查实时班次</span></label></div>
+      <div class="chk"><input type="checkbox" id="ck4"><label for="ck4">出发前一晚看 First / 少女峰网络摄像头<span class="sm">判断天气,定 GO / NO-GO</span></label></div>
+      <div class="chk"><input type="checkbox" id="ck5"><label for="ck5">确认 Sixt 取车用的本人实体信用卡已带</label></div>
+      <div class="chk"><input type="checkbox" id="ck6"><label for="ck6">行李:分层保暖 / 墨镜 / 防晒 / 舒适步行鞋 / 手套<span class="sm">峰顶可能零度以下</span></label></div>
+      <div class="chk"><input type="checkbox" id="ck7"><label for="ck7">各酒店地址 / 订单号 / PIN 截图离线保存</label></div>
+      <div class="chk"><input type="checkbox" id="ck8"><label for="ck8">备少量现金 CHF</label></div>
+    </div>
+  </section>
+
+  <!-- ============ 车程速查 ============ -->
+  <section>
+    <div class="sec-head"><h2>车程速查</h2><span class="sub">估算 · 出发前用地图 / SBB 复核</span></div>
+    <div class="card drive">
+      <div class="r"><svg class="ico"><use href="#i-car"/></svg><span class="rt">ZRH 机场 → 卢塞恩</span><span class="tm">约 50 分</span></div>
+      <div class="r"><svg class="ico"><use href="#i-car"/></svg><span class="rt">卢塞恩 → 韦吉斯</span><span class="tm">约 30 分</span></div>
+      <div class="r"><svg class="ico"><use href="#i-car"/></svg><span class="rt">韦吉斯 → 布里恩茨 <span class="en">(Brünig)</span></span><span class="tm">约 1h05</span></div>
+      <div class="r"><svg class="ico"><use href="#i-car"/></svg><span class="rt">布里恩茨 → 格林德瓦</span><span class="tm">约 50 分</span></div>
+      <div class="r"><svg class="ico"><use href="#i-car"/></svg><span class="rt">格林德瓦 → 劳特布龙嫩</span><span class="tm">约 35 分</span></div>
+      <div class="r"><svg class="ico"><use href="#i-car"/></svg><span class="rt">劳特布龙嫩 → ZRH 机场</span><span class="tm">约 2h</span></div>
+      <div class="note">Day 5 劳特布龙嫩到机场务必留 2.5h 余量。</div>
+    </div>
+  </section>
+
+  <!-- ============ 实用链接 ============ -->
+  <section>
+    <div class="sec-head"><h2>实用链接</h2><span class="sub">实时班次与运营信息以官网为准</span></div>
+    <div class="card links">
+      <a class="lnk" href="https://www.jungfrau.ch/seatreservation" target="_blank" rel="noopener noreferrer"><svg class="ico"><use href="#i-mtn"/></svg><span class="lt"><b>少女峰订座</b><span>jungfrau.ch/seatreservation</span></span><svg class="ico go"><use href="#i-ext"/></svg></a>
+      <a class="lnk" href="https://www.jungfrau.ch/en-gb/live/operating-info" target="_blank" rel="noopener noreferrer"><svg class="ico"><use href="#i-info"/></svg><span class="lt"><b>少女峰运营信息</b><span>jungfrau.ch/en-gb/live/operating-info</span></span><svg class="ico go"><use href="#i-ext"/></svg></a>
+      <a class="lnk" href="https://shop.brienz-rothorn-bahn.ch" target="_blank" rel="noopener noreferrer"><svg class="ico"><use href="#i-ticket"/></svg><span class="lt"><b>布里恩茨罗特洪网店</b><span>shop.brienz-rothorn-bahn.ch</span></span><svg class="ico go"><use href="#i-ext"/></svg></a>
+      <a class="lnk" href="https://www.rigi.ch" target="_blank" rel="noopener noreferrer"><svg class="ico"><use href="#i-gondola"/></svg><span class="lt"><b>瑞吉时刻表</b><span>rigi.ch</span></span><svg class="ico go"><use href="#i-ext"/></svg></a>
+      <a class="lnk" href="https://www.sbb.ch" target="_blank" rel="noopener noreferrer"><svg class="ico"><use href="#i-train"/></svg><span class="lt"><b>SBB 实时班次</b><span>sbb.ch</span></span><svg class="ico go"><use href="#i-ext"/></svg></a>
+    </div>
+  </section>
+
+  <!-- ============ 省钱提示 (可选) ============ -->
+  <section>
+    <div class="card save">
+      <svg class="ico"><use href="#i-info"/></svg>
+      <span class="st"><span class="opt">可选 · 自行权衡</span><br><b>Berner Oberland Pass。</b>想降低山区门票成本,可评估这张通票:布里恩茨罗特洪免费,少女峰 / First 有折扣。是否划算取决于你们实际坐几段山地交通,出发前自行算一下。</span>
+    </div>
+  </section>
+
+  <!-- ============ 工具条 ============ -->
+  <div class="tools">
+    <button class="tbtn" id="btnSensitive" type="button" aria-pressed="false"><svg class="ico"><use href="#i-eye"/></svg><span id="sensTxt">隐藏订单号 / PIN</span></button>
+    <button class="tbtn" id="btnPrint" type="button"><svg class="ico"><use href="#i-print"/></svg>打印 / 存 PDF</button>
+  </div>
+
+  <!-- ============ 页脚 ============ -->
+  <footer>
+    <div class="disc">
+      <svg class="ico"><use href="#i-info"/></svg>
+      <span>时刻 / 票价为 2026 年 6 月底核对,实际以 SBB app 与 jungfrau.ch 运营信息为准。山地交通受天气与季节影响,出发前一晚务必复核首末班车与网络摄像头。</span>
+    </div>
+    <div class="sign"><svg class="ico"><use href="#i-mtn"/></svg>瑞士自驾 · 2026.6.26-6.30 · 4 人 · 离线可看</div>
+  </footer>
+
+</main>
+
+<script>
+(function(){
+  "use strict";
+  var LS = {
+    chk:   "swiss2606.checklist.v1",
+    plan:  "swiss2606.day5plan.v1",
+    sens:  "swiss2606.sensitive.v1"
+  };
+  function $(s, r){ return (r||document).querySelector(s); }
+  function $all(s, r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); }
+  function read(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }
+  function write(k,v){ try { localStorage.setItem(k,v); } catch(e){} }
+
+  /* ---------- 1. 地图外链(从 data-q 生成,在线点开,离线不影响内容) ---------- */
+  $all("[data-q]").forEach(function(a){
+    a.setAttribute("href", "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(a.getAttribute("data-q")));
+    a.setAttribute("target", "_blank");
+    a.setAttribute("rel", "noopener noreferrer");
+  });
+
+  /* ---------- 2. 手风琴:手机端一次只展开一天 ---------- */
+  var days = $all("details.day");
+  var mqMobile = window.matchMedia("(max-width: 768px)");
+  var guard = false;
+  days.forEach(function(d){
+    d.addEventListener("toggle", function(){
+      if (guard) return;
+      if (d.open && mqMobile.matches){
+        guard = true;
+        days.forEach(function(o){ if (o !== d) o.open = false; });
+        guard = false;
+      }
+    });
+  });
+
+  /* ---------- 3. 日历快导航:点 pill 打开对应天 ---------- */
+  $all(".daynav .pill").forEach(function(p){
+    p.addEventListener("click", function(){
+      var id = p.getAttribute("href").slice(1);
+      var d = document.getElementById(id);
+      if (d) d.open = true;   // 浏览器原生锚点负责滚动(配合 scroll-margin-top)
+    });
+  });
+
+  /* ---------- 4. 今日高亮(?date=YYYY-MM-DD 可手动测试) ---------- */
+  var dayDates = ["2026-06-26","2026-06-27","2026-06-28","2026-06-29","2026-06-30"];
+  function ymd(d){
+    return d.getFullYear() + "-" +
+      String(d.getMonth()+1).padStart(2,"0") + "-" +
+      String(d.getDate()).padStart(2,"0");
+  }
+  var override = new URLSearchParams(location.search).get("date");
+  var todayStr = override || ymd(new Date());
+  var idx = dayDates.indexOf(todayStr);
+  if (idx >= 0){
+    var n = idx + 1;
+    var pill = $('.daynav .pill[data-day="'+n+'"]');
+    if (pill) pill.classList.add("is-today");
+    var dayEl = document.getElementById("day-" + n);
+    if (dayEl){ dayEl.classList.add("is-today-day"); dayEl.open = true; }
+    var flag = $("#todayFlag");
+    if (flag){ $("#todayFlagTxt").textContent = "今日 Day " + n; flag.classList.add("on"); }
+  }
+
+  /* ---------- 5. 出发前清单:localStorage 记忆 + 进度 ---------- */
+  var boxes = $all(".checklist input[type=checkbox]");
+  var saved = {};
+  try { saved = JSON.parse(read(LS.chk) || "{}") || {}; } catch(e){ saved = {}; }
+  function persistChk(){
+    var o = {};
+    boxes.forEach(function(b){ o[b.id] = b.checked; });
+    write(LS.chk, JSON.stringify(o));
+  }
+  function updateProg(){
+    var done = boxes.filter(function(b){ return b.checked; }).length;
+    $("#progNum").textContent = done + " / " + boxes.length;
+    $("#progBar").style.width = (done / boxes.length * 100) + "%";
+  }
+  boxes.forEach(function(b){
+    if (saved[b.id]) b.checked = true;
+    b.addEventListener("change", function(){ persistChk(); updateProg(); });
+  });
+  updateProg();
+  $("#resetChk").addEventListener("click", function(){
+    boxes.forEach(function(b){ b.checked = false; });
+    persistChk(); updateProg();
+  });
+
+  /* ---------- 6. Day 5 GO / NO-GO 切换 + 记忆 ---------- */
+  var planGo = $("#planGo"), planNogo = $("#planNogo");
+  var btnGo = $("#btnGo"), btnNogo = $("#btnNogo");
+  function setPlan(plan, save){
+    var go = (plan !== "nogo");
+    planGo.classList.toggle("active", go);
+    planNogo.classList.toggle("active", !go);
+    btnGo.setAttribute("aria-pressed", go ? "true" : "false");
+    btnNogo.setAttribute("aria-pressed", go ? "false" : "true");
+    if (save) write(LS.plan, go ? "go" : "nogo");
+  }
+  setPlan(read(LS.plan) || "go", false);
+  btnGo.addEventListener("click", function(){ setPlan("go", true); });
+  btnNogo.addEventListener("click", function(){ setPlan("nogo", true); });
+
+  /* ---------- 7. 敏感信息遮罩(订单号 / PIN) ---------- */
+  var btnSens = $("#btnSensitive"), sensTxt = $("#sensTxt");
+  function setSens(on, save){
+    document.body.classList.toggle("hide-sensitive", on);
+    btnSens.setAttribute("aria-pressed", on ? "true" : "false");
+    sensTxt.textContent = on ? "显示订单号 / PIN" : "隐藏订单号 / PIN";
+    if (save) write(LS.sens, on ? "1" : "0");
+  }
+  setSens(read(LS.sens) === "1", false);
+  btnSens.addEventListener("click", function(){
+    setSens(!document.body.classList.contains("hide-sensitive"), true);
+  });
+
+  /* ---------- 8. 打印 / PDF:展开全部 details,打印后还原 ---------- */
+  var printCache = null;
+  function openAllForPrint(){
+    var all = $all("details");
+    printCache = all.map(function(d){ return d.open; });
+    all.forEach(function(d){ d.open = true; });
+  }
+  function restoreAfterPrint(){
+    if (!printCache) return;
+    $all("details").forEach(function(d,i){ d.open = printCache[i]; });
+    printCache = null;
+  }
+  window.addEventListener("beforeprint", openAllForPrint);
+  window.addEventListener("afterprint", restoreAfterPrint);
+  $("#btnPrint").addEventListener("click", function(){
+    openAllForPrint();          // Safari iOS 不触发 beforeprint,手动兜底
+    window.print();
+    setTimeout(restoreAfterPrint, 800);
+  });
+})();
+</script>
+</body>
+</html>
