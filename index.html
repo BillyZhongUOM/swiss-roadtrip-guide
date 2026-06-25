@@ -102,6 +102,7 @@ a:hover{text-decoration:underline}
 
 .ico{width:1em;height:1em;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.16em}
 .ico .fillc{fill:currentColor;stroke:none}
+.ico .fillbg{fill:var(--surface)}
 
 .wrap{max-width:var(--maxw); margin:0 auto; padding:0 16px}
 
@@ -459,6 +460,50 @@ details[open] > summary .chev{transform:rotate(180deg)}
 .save .st .opt{display:inline-block; font-size:.66rem; font-weight:700; letter-spacing:.05em; color:var(--accent-ink); background:var(--accent-weak); padding:2px 7px; border-radius:6px; margin-bottom:5px}
 
 /* =========================================================
+   山区天气 (Open-Meteo)
+   ========================================================= */
+.wx > summary > .ico:first-child{color:var(--accent); width:19px; height:19px}
+.wx-body{padding:2px 14px 12px}
+.wx-note{font-size:.78rem; color:var(--ink-3); line-height:1.55; padding:9px 2px 2px}
+.wx-note b{color:var(--ink-2)}
+.wx-meta{display:flex; align-items:center; gap:10px; padding:9px 2px 2px; margin-top:6px; border-top:1px solid var(--line-2)}
+.wx-meta[hidden]{display:none}
+.wx-upd{flex:1; font-size:.73rem; color:var(--ink-3); font-variant-numeric:tabular-nums}
+.wx-upd.stale{color:var(--warn-ink)}
+.wx-refresh{flex:none; display:inline-flex; align-items:center; gap:6px; border:1px solid var(--line); background:var(--surface); color:var(--ink-2); font-family:inherit; font-size:.76rem; font-weight:600; padding:6px 12px; border-radius:8px; cursor:pointer}
+.wx-refresh .ico{width:14px; height:14px; color:var(--accent)}
+.wx-refresh:active{transform:translateY(1px)}
+.wx-refresh:disabled{opacity:.55; cursor:default}
+.wx-refresh.spin .ico{animation:wxspin .9s linear infinite}
+@keyframes wxspin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion: reduce){ .wx-refresh.spin .ico{animation:none} }
+
+.wx-day{font-size:.74rem; font-weight:700; letter-spacing:.02em; color:var(--accent-ink); padding:13px 2px 3px; display:flex; align-items:center; gap:7px}
+.wx-day .dt{color:var(--ink-3); font-weight:600}
+.wx-row{display:flex; align-items:center; gap:12px; padding:9px 2px; border-top:1px solid var(--line-2)}
+.wx-day + .wx-row{border-top:0}
+.wx-row .wx-ico{width:27px; height:27px; flex:none; color:var(--accent); stroke-width:1.7}
+.wx-main{flex:1; min-width:0}
+.wx-name{font-size:.9rem; color:var(--ink); font-weight:600; line-height:1.3}
+.wx-name .en{font-weight:400; font-size:.84em; color:var(--ink-3)}
+.wx-alt{display:inline-block; font-size:.62rem; font-weight:700; color:var(--accent-ink); background:var(--accent-weak); padding:1px 6px; border-radius:5px; margin-left:2px; vertical-align:1px; letter-spacing:0}
+.wx-cond{font-size:.76rem; color:var(--ink-3); margin-top:1px}
+.wx-cond.wet{color:var(--warn-ink); font-weight:600}
+.wx-right{flex:none; text-align:right}
+.wx-temp{font-family:var(--mono); font-size:.88rem; font-weight:600; color:var(--ink); font-variant-numeric:tabular-nums}
+.wx-temp .lo{color:var(--ink-3); font-weight:500}
+.wx-precip{font-size:.71rem; color:var(--ink-3); font-variant-numeric:tabular-nums; margin-top:1px}
+.wx-precip.hi{color:var(--warn-ink); font-weight:600}
+.wx-state{padding:22px 8px; text-align:center; color:var(--ink-3); font-size:.85rem; line-height:1.55}
+.wx-state .ico{width:26px; height:26px; color:var(--ink-3); margin-bottom:7px}
+.wx-skel{padding:4px 0}
+.wx-skel .sk{height:48px; border-radius:10px; margin-top:8px;
+  background:linear-gradient(90deg, var(--line-2) 25%, var(--surface-2) 37%, var(--line-2) 50%);
+  background-size:300% 100%; animation:wxshimmer 1.3s ease-in-out infinite}
+@keyframes wxshimmer{to{background-position:-150% 0}}
+@media (prefers-reduced-motion: reduce){ .wx-skel .sk{animation:none} }
+
+/* =========================================================
    敏感信息遮罩 + 工具条 + 页脚
    ========================================================= */
 .sensitive{transition:filter .15s}
@@ -534,6 +579,14 @@ footer .sign .ico{width:14px; height:14px; color:var(--accent)}
   <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4"/><path d="M5 4.5h11l-2 3 2 3H5"/></symbol>
   <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2.4"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></symbol>
   <symbol id="i-bag" viewBox="0 0 24 24"><rect x="5" y="7.5" width="14" height="12.5" rx="2.4"/><path d="M9 7.5V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v1.5"/><path d="M9.5 11.5v5M14.5 11.5v5"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3"/><path d="M18 3.6v4.2h-4.2"/></symbol>
+  <symbol id="w-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M18.9 5.1l-1.6 1.6M6.7 17.3l-1.6 1.6"/></symbol>
+  <symbol id="w-partly" viewBox="0 0 24 24"><circle cx="9" cy="8.4" r="3"/><path d="M9 2.6v1.5M3.5 8.4h1.5M5.2 4.6l1.1 1.1M12.8 4.6l-1.1 1.1"/><path class="fillbg" d="M9.5 19h7.2a3.1 3.1 0 0 0 .2-6.2 4.2 4.2 0 0 0-8-1.1A3 3 0 0 0 9.5 19Z"/></symbol>
+  <symbol id="w-cloud" viewBox="0 0 24 24"><path d="M7.5 18h9a3.4 3.4 0 0 0 .2-6.8 4.6 4.6 0 0 0-8.8-1.2A3.4 3.4 0 0 0 7.5 18Z"/></symbol>
+  <symbol id="w-fog" viewBox="0 0 24 24"><path d="M7.5 13.5h9a3.3 3.3 0 0 0 .2-6.6 4.5 4.5 0 0 0-8.6-1.1A3.3 3.3 0 0 0 7.5 13.5Z"/><path d="M5 17h12M7 20.2h9"/></symbol>
+  <symbol id="w-rain" viewBox="0 0 24 24"><path d="M7.5 15h9a3.3 3.3 0 0 0 .2-6.6 4.5 4.5 0 0 0-8.6-1.1A3.3 3.3 0 0 0 7.5 15Z"/><path d="M9 17.5l-1 3M12.5 17.5l-1 3M16 17.5l-1 3"/></symbol>
+  <symbol id="w-snow" viewBox="0 0 24 24"><path d="M7.5 14.5h9a3.3 3.3 0 0 0 .2-6.6 4.5 4.5 0 0 0-8.6-1.1A3.3 3.3 0 0 0 7.5 14.5Z"/><circle class="fillc" cx="9" cy="19" r="1"/><circle class="fillc" cx="12.5" cy="20.6" r="1"/><circle class="fillc" cx="16" cy="19" r="1"/></symbol>
+  <symbol id="w-thunder" viewBox="0 0 24 24"><path d="M7.5 14.5h9a3.3 3.3 0 0 0 .2-6.6 4.5 4.5 0 0 0-8.6-1.1A3.3 3.3 0 0 0 7.5 14.5Z"/><path d="M12.6 16.4 10 20h2.4l-1.2 3.4"/></symbol>
 </svg>
 
 <!-- ============ 吸顶栏 ============ -->
@@ -637,6 +690,28 @@ footer .sign .ico{width:14px; height:14px; color:var(--accent)}
           </div>
         </div>
 
+      </div>
+    </details>
+  </section>
+
+  <!-- ============ 山区天气 ============ -->
+  <section>
+    <div class="sec-head"><h2>山区天气</h2><span class="sub">实时预报 · 需联网刷新</span></div>
+    <details class="card quick wx" id="wx">
+      <summary>
+        <svg class="ico"><use href="#w-partly"/></svg>
+        各地天气预报 · 6/26 至 6/30
+        <svg class="ico chev"><use href="#i-chev"/></svg>
+      </summary>
+      <div class="wx-body">
+        <div class="wx-note">少女峰 / First / 罗特洪 等<b>山顶天气</b>是 Day 3-5 上不上山的关键。山区天气变化快,出发前再核对一次官方网络摄像头与运营信息。</div>
+        <div class="wx-meta" id="wxMeta" hidden>
+          <span class="wx-upd" id="wxUpd"></span>
+          <button class="wx-refresh" id="wxRefresh" type="button"><svg class="ico"><use href="#i-refresh"/></svg>刷新</button>
+        </div>
+        <div id="wxContent">
+          <div class="wx-state">点开即自动获取(需联网)</div>
+        </div>
       </div>
     </details>
   </section>
@@ -1266,6 +1341,128 @@ footer .sign .ico{width:14px; height:14px; color:var(--accent)}
     window.print();
     setTimeout(restoreAfterPrint, 800);
   });
+
+  /* ---------- 9. 山区天气 (Open-Meteo, 免 key, 展开才联网, 结果缓存) ---------- */
+  var WX_KEY = "swiss2606.weather.v1";
+  var WX_DAYMETA = {1:"6/26 周五", 2:"6/27 周六", 3:"6/28 周日", 4:"6/29 周一", 5:"6/30 周二"};
+  var WX_LOCS = [
+    {d:1, date:"2026-06-26", zh:"苏黎世机场",       en:"Zürich ZRH",    lat:47.45,  lon:8.56},
+    {d:2, date:"2026-06-27", zh:"卢塞恩",           en:"Luzern",        lat:47.05,  lon:8.31},
+    {d:2, date:"2026-06-27", zh:"韦吉斯 / 瑞吉",     en:"Weggis / Rigi", lat:47.04,  lon:8.43},
+    {d:2, date:"2026-06-27", zh:"布里恩茨",         en:"Brienz",        lat:46.75,  lon:8.03},
+    {d:3, date:"2026-06-28", zh:"布里恩茨罗特洪",   en:"Rothorn",       lat:46.787, lon:8.047, alt:"2244m"},
+    {d:3, date:"2026-06-28", zh:"伊瑟尔特瓦尔德",   en:"Iseltwald",     lat:46.70,  lon:7.96},
+    {d:3, date:"2026-06-28", zh:"龙疆",             en:"Lungern",       lat:46.785, lon:8.158},
+    {d:3, date:"2026-06-28", zh:"格林德瓦",         en:"Grindelwald",   lat:46.624, lon:8.041},
+    {d:4, date:"2026-06-29", zh:"格林德瓦 First",   en:"",              lat:46.659, lon:8.057, alt:"2168m"},
+    {d:4, date:"2026-06-29", zh:"劳特布龙嫩",       en:"Lauterbrunnen", lat:46.593, lon:7.909},
+    {d:4, date:"2026-06-29", zh:"温根",             en:"Wengen",        lat:46.605, lon:7.922},
+    {d:5, date:"2026-06-30", zh:"少女峰",           en:"Jungfraujoch",  lat:46.547, lon:7.980, alt:"3454m"},
+    {d:5, date:"2026-06-30", zh:"劳特布龙嫩",       en:"Lauterbrunnen", lat:46.593, lon:7.909}
+  ];
+  var wxEl=$("#wx"), wxContent=$("#wxContent"), wxMeta=$("#wxMeta"), wxUpd=$("#wxUpd"), wxRefresh=$("#wxRefresh");
+  var wxLoaded=false, wxBusy=false;
+
+  function wxIconLabel(code){
+    if(code===0) return {icon:"w-sun", label:"晴"};
+    if(code===1) return {icon:"w-sun", label:"大致晴"};
+    if(code===2) return {icon:"w-partly", label:"局部多云"};
+    if(code===3) return {icon:"w-cloud", label:"阴"};
+    if(code===45||code===48) return {icon:"w-fog", label:"雾"};
+    if(code>=51&&code<=57) return {icon:"w-rain", label:"毛毛雨"};
+    if(code>=61&&code<=67) return {icon:"w-rain", label:"雨"};
+    if(code>=71&&code<=77) return {icon:"w-snow", label:"雪"};
+    if(code>=80&&code<=82) return {icon:"w-rain", label:"阵雨"};
+    if(code===85||code===86) return {icon:"w-snow", label:"阵雪"};
+    if(code>=95) return {icon:"w-thunder", label:"雷雨"};
+    return {icon:"w-cloud", label:"多云"};
+  }
+  function wxUrl(){
+    var lat = WX_LOCS.map(function(l){return l.lat;}).join(",");
+    var lon = WX_LOCS.map(function(l){return l.lon;}).join(",");
+    return "https://api.open-meteo.com/v1/forecast?latitude=" + lat + "&longitude=" + lon +
+      "&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max" +
+      "&timezone=Europe%2FZurich&forecast_days=16";
+  }
+  function wxTime(ts){ var d=new Date(ts); return String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0"); }
+  function wxEsc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+
+  function wxRow(loc, w){
+    var alt = loc.alt ? '<span class="wx-alt">▲'+loc.alt+'</span>' : '';
+    var enHtml = loc.en ? ' <span class="en">'+wxEsc(loc.en)+'</span>' : '';
+    var name = '<div class="wx-name">'+wxEsc(loc.zh)+enHtml+alt+'</div>';
+    if(!w || w.code==null){
+      return '<div class="wx-row"><svg class="ico wx-ico"><use href="#w-cloud"/></svg><div class="wx-main">'+name+
+        '<div class="wx-cond">暂无该日预报</div></div><div class="wx-right"><div class="wx-temp">--</div></div></div>';
+    }
+    var il = wxIconLabel(w.code);
+    var wet = (w.code >= 45);              // 雾 / 雨 / 雪 / 雷雨 标黄,提示能见度或降水
+    var precip = (w.precip==null ? "" :
+      '<div class="wx-precip'+(w.precip>=60?" hi":"")+'">降水 '+w.precip+'%</div>');
+    var temp = (w.max==null ? "--" : Math.round(w.max)+"° <span class=\"lo\">/ "+Math.round(w.min)+"°</span>");
+    return '<div class="wx-row"><svg class="ico wx-ico"><use href="#'+il.icon+'"/></svg>'+
+      '<div class="wx-main">'+name+'<div class="wx-cond'+(wet?" wet":"")+'">'+il.label+'</div></div>'+
+      '<div class="wx-right"><div class="wx-temp">'+temp+'</div>'+precip+'</div></div>';
+  }
+  function wxRenderRows(data){
+    var html="", cur=0;
+    WX_LOCS.forEach(function(loc,i){
+      if(loc.d!==cur){ cur=loc.d; html+='<div class="wx-day">Day '+cur+' <span class="dt">'+WX_DAYMETA[cur]+'</span></div>'; }
+      html += wxRow(loc, data[i]);
+    });
+    wxContent.innerHTML = html;
+  }
+  function wxSetMeta(ts, stale){
+    wxMeta.hidden=false;
+    wxUpd.textContent = (stale ? "离线 · 显示上次 " : "更新于 ") + wxTime(ts) + " · 数据 Open-Meteo";
+    wxUpd.classList.toggle("stale", !!stale);
+  }
+  function wxReadCache(){ try{ var c=JSON.parse(read(WX_KEY)||"null"); return (c&&c.data)?c:null; }catch(e){ return null; } }
+
+  function wxFetch(){
+    if(wxBusy) return;
+    wxBusy=true; wxRefresh.classList.add("spin"); wxRefresh.disabled=true; wxMeta.hidden=false;
+    if(!wxContent.querySelector(".wx-row")){
+      wxContent.innerHTML='<div class="wx-skel"><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div></div>';
+    }
+    var done=false, ctrl=new AbortController();
+    var to=setTimeout(function(){ ctrl.abort(); }, 9000);
+    fetch(wxUrl(), {signal:ctrl.signal, cache:"no-store"})
+      .then(function(r){ if(!r.ok) throw new Error("http"+r.status); return r.json(); })
+      .then(function(json){
+        var arr = Array.isArray(json) ? json : [json];
+        var data = WX_LOCS.map(function(loc,i){
+          var res=arr[i];
+          if(!res || !res.daily || !res.daily.time) return null;
+          var idx=res.daily.time.indexOf(loc.date);
+          if(idx<0) return null;
+          return { code:res.daily.weather_code[idx], max:res.daily.temperature_2m_max[idx],
+                   min:res.daily.temperature_2m_min[idx], precip:res.daily.precipitation_probability_max[idx] };
+        });
+        if(!data.some(function(x){return x;})) throw new Error("empty");
+        var at=Date.now();
+        try{ write(WX_KEY, JSON.stringify({at:at, data:data})); }catch(e){}
+        wxRenderRows(data); wxSetMeta(at, false); wxLoaded=true; done=true;
+      })
+      .catch(function(){
+        var c=wxReadCache();
+        if(c){ wxRenderRows(c.data); wxSetMeta(c.at, true); wxLoaded=true; }
+        else { wxContent.innerHTML='<div class="wx-state"><svg class="ico"><use href="#i-info"/></svg><div>没拿到天气数据,可能没联网。<br>联网后点上方「刷新」重试。</div></div>'; }
+      })
+      .then(function(){
+        clearTimeout(to); wxBusy=false;
+        wxRefresh.classList.remove("spin"); wxRefresh.disabled=false;
+      });
+  }
+
+  wxEl.addEventListener("toggle", function(){
+    if(wxEl.open && !wxLoaded){
+      var c=wxReadCache();
+      if(c){ wxRenderRows(c.data); wxSetMeta(c.at, (Date.now()-c.at) > 3*3600*1000); wxLoaded=true; }
+      wxFetch();   // 首次展开总尝试拉最新
+    }
+  });
+  wxRefresh.addEventListener("click", function(e){ e.preventDefault(); e.stopPropagation(); wxFetch(); });
 })();
 </script>
 </body>
